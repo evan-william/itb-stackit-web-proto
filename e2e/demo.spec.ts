@@ -1,6 +1,18 @@
 import {test,expect,Page} from '@playwright/test'
 import {mkdirSync} from 'node:fs'
 mkdirSync('screenshots',{recursive:true})
+test('touch opens the sample project and module details',async({browser})=>{
+ const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,baseURL:'http://127.0.0.1:4175'})
+ try{
+  await page.goto('/')
+  await page.evaluate(()=>document.fonts.ready)
+  await page.getByRole('link',{name:'Open the sample project'}).first().tap()
+  await expect(page).toHaveURL(/#\/team$/)
+  const first=page.locator('.row').first()
+  await first.locator('summary').tap()
+  await expect(first).toHaveAttribute('open','')
+ }finally{await page.close()}
+})
 test('spacing across viewports including opened sample cards',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'})
  for(const width of [320,360,390,430,600,700,768,900,1024,1100,1366,1920]){
