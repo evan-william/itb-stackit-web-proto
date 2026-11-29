@@ -1,6 +1,20 @@
 import {test,expect,Page} from '@playwright/test'
 import {mkdirSync} from 'node:fs'
 mkdirSync('screenshots',{recursive:true})
+test('wallpaper pauses during scroll and resumes when idle',async({page})=>{
+ await page.setViewportSize({width:390,height:650})
+ await page.goto('/#/team')
+ const blob=page.locator('.app-wall .running .mesh i').first()
+ await expect(blob).toHaveCSS('animation-play-state','running')
+ await page.evaluate(async()=>{
+  for(let i=0;i<12;i++){
+   scrollTo(0,i*16)
+   await new Promise(requestAnimationFrame)
+  }
+ })
+ await expect(blob).toHaveCSS('animation-play-state','paused',{timeout:150})
+ await expect(blob).toHaveCSS('animation-play-state','running')
+})
 test('touch opens the sample project and module details',async({browser})=>{
  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,baseURL:'http://127.0.0.1:4175'})
  try{

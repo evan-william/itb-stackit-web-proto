@@ -29,6 +29,8 @@
   filter: blur(72px);
 }
 .wallpaper { contain: layout paint; }
+/* Keep the glass backdrop stable while the foreground is moving. */
+:root[data-scrolling] .running .mesh i { animation-play-state: paused; }
 
 .page .row summary {
   display: grid;

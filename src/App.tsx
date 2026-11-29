@@ -26,14 +26,31 @@ export default function App(){
  useEffect(()=>{try{if(JSON.stringify(s)===JSON.stringify(fresh()))localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(s))}catch{}},[s])
  useEffect(()=>{
   let wasScrolled=window.scrollY>8
+  let settleTimer:number|undefined
+  const root=document.documentElement
+  function finishScroll(){
+   root.removeAttribute('data-scrolling')
+   settleTimer=undefined
+  }
   function onScroll(){
+   if(settleTimer===undefined)root.setAttribute('data-scrolling','')
+   window.clearTimeout(settleTimer)
+   settleTimer=window.setTimeout(finishScroll,160)
    const next=window.scrollY>8
    if(next!==wasScrolled){
     wasScrolled=next
     scroll(next)
    }
   }
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('demo-reset',reset);return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('demo-reset',reset)}},[])
+  window.addEventListener('scroll',onScroll,{passive:true})
+  window.addEventListener('demo-reset',reset)
+  return ()=>{
+   window.removeEventListener('scroll',onScroll)
+   window.removeEventListener('demo-reset',reset)
+   window.clearTimeout(settleTimer)
+   finishScroll()
+  }
+ },[])
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>notify(''),3500);return ()=>clearTimeout(t)},[toast])
  useEffect(()=>{if(!location.hash||!['','team','check','result','change'].includes(page))go('',true);else if(page==='result'&&!s.result||page==='change'&&s.rev===A)go('team',true)
  window.scrollTo(0,0);const h=document.querySelector<HTMLElement>(page==='change'?'dialog h1':'main h1');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true})},[page])
