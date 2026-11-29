@@ -72,3 +72,44 @@
 @media (hover: none) {
   .btn, button, summary { touch-action: manipulation; }
 }
+
+.stage > header { padding: 0 16px; gap: 12px; }
+.stage-file { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.stage-file > code, .stage-file .tag, .stage .replay { white-space: nowrap; }
+.stagegrid, .stagegrid > *, .stage .code-scroll { min-width: 0; }
+.stage .code-scroll pre { min-width: 0; }
+.stage .code-scroll pre > div {
+  display: grid;
+  grid-template-columns: 3.3em minmax(0, 1fr);
+  padding-right: 14px;
+}
+.stage .code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.stage .pointer { padding-right: 14px; }
+.stage .pointer svg { flex: 0 0 auto; }
+.stage .scene-meter { align-items: baseline; gap: 6px 10px; }
+.result .resultgrid h2 { margin-bottom: 10px; }
+.review-answers { display: grid; gap: 8px; margin: 14px 0 18px; }
+.review-answers > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px; }
+.review-answers dt { font-weight: 550; }
+.review-answers dd { margin: 0; color: var(--sub); overflow-wrap: anywhere; }
+@media (min-width: 1100px) {
+  .theatre .count { right: -9%; bottom: -18px; }
+}
+@media (max-width: 699px) {
+  .hero .lead h1 { margin-top: 4px; }
+  .hero .stage { padding: 7px; }
+  .stage > header { padding: 8px 7px 12px; gap: 8px; }
+  .stage-file { flex-wrap: wrap; gap: 5px 8px; }
+  .stage-file .tag { padding: 4px 7px; }
+  .stage .replay { font-size: 13px; padding-inline: 5px; }
+  .stage .code-scroll pre > div { grid-template-columns: 2.65em minmax(0, 1fr); }
+  .stage .ln { width: auto; padding-right: .7em; }
+  .stage .pointer { margin: 0 12px 0 18px; padding: 0; }
+  .stage .pointer svg { width: 48px; }
+  .stage .lecturer { padding: 14px 12px 12px; }
+  .stage .scene-meter { display: grid; gap: 7px; }
+  .hero .caption { display: block; padding-inline: 10px; }
+  .result .actions > .btn { flex: 1 1 145px; text-align: center; padding-inline: 15px; }
+  .result .review { margin-top: 13px; padding-block: 17px 10px; overflow-wrap: anywhere; }
+  .review-answers > div { grid-template-columns: 1fr; gap: 3px; }
+}

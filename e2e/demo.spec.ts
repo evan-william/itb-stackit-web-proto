@@ -35,6 +35,12 @@ test('spacing across viewports including opened sample cards',async({page})=>{
    await page.goto('/#/'+route)
    await expect(page.locator('main h1')).toBeVisible()
    expect(await page.evaluate(()=>document.documentElement.scrollWidth),route+' at '+width).toBeLessThanOrEqual(width)
+   if(route===''){
+    const code=page.locator('.stage .code-scroll')
+    expect(await code.evaluate(el=>el.scrollWidth-el.clientWidth),'hero code at '+width).toBeLessThanOrEqual(1)
+    await expect(page.getByText('Demo-day rehearsal for student dev teams')).toHaveCount(0)
+    if(width===390)await page.locator('.stage').screenshot({path:'screenshots/mobile-hero-detail.png',animations:'disabled'})
+   }
    if(route==='team'){
     const first=page.locator('.row').first()
     await first.locator('summary').click()

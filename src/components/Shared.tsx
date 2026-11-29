@@ -10,7 +10,7 @@ function tokens(line:string){return line.split(/("""[^"]*"""|\b(?:def|if|return|
 export const Code=memo(function Code({rev,range,excerpt=false}:{rev:Revision,range:number[],excerpt?:boolean}){
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>{const el=ref.current;if(!el||excerpt)return;const row=el.querySelector<HTMLElement>('[data-row="'+range[0]+'"]');if(row&&el.scrollHeight>el.clientHeight)el.scrollTop=Math.max(0,row.offsetTop-el.offsetTop-36)},[range[0],excerpt])
- return <div className="code-scroll" tabIndex={0} ref={ref} aria-label="Source code of cart/pricing.py"><span className="sr">Lines {range.join(' to ')} are highlighted</span><pre>{source.map((l,i)=>excerpt&&i<16?null:<div key={i} data-row={i+1} className={i+1>=range[0]&&i+1<=range[1]?'lit':''}><span aria-hidden="true" className="ln">{i===4&&rev===B?'• ':''}{i+1}</span>{tokens(i===4&&rev===B?'BULK_MIN_QTY = 6':l)}</div>)}</pre></div>
+ return <div className="code-scroll" tabIndex={0} ref={ref} aria-label="Source code of cart/pricing.py"><span className="sr">Lines {range.join(' to ')} are highlighted</span><pre>{source.map((l,i)=>excerpt&&i<16?null:<div key={i} data-row={i+1} className={i+1>=range[0]&&i+1<=range[1]?'lit':''}><span aria-hidden="true" className="ln">{i===4&&rev===B?'• ':''}{i+1}</span><span className="code-text">{tokens(i===4&&rev===B?'BULK_MIN_QTY = 6':l)}</span></div>)}</pre></div>
 },(previous,next)=>previous.rev===next.rev && previous.excerpt===next.excerpt &&
  previous.range[0]===next.range[0] && previous.range[1]===next.range[1])
 export function Jump({to,children,secondary=false}:{to:string,children:React.ReactNode,secondary?:boolean}){return <a className={'btn '+(secondary?'secondary':'')} href={'#/'+to} onClick={event=>{
