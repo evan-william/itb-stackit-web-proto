@@ -38,6 +38,11 @@ export default function App(){
  useEffect(()=>{if(!location.hash||!['','team','check','result','change'].includes(page))go('',true);else if(page==='result'&&!s.result||page==='change'&&s.rev===A)go('team',true)
  window.scrollTo(0,0);const h=document.querySelector<HTMLElement>(page==='change'?'dialog h1':'main h1');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true})},[page])
  function peer(){const ids=s.passes[s.rev],next=['m2','m3','m4'].find(id=>!ids.includes(id));if(next){set({...s,passes:{...s.passes,[s.rev]:[...ids,next]}});notify('Simulated: another teammate passed. Team coverage is now '+(ids.length+1)+'/4.')}}
- function how(){if(page)go('');setTimeout(()=>document.getElementById('how')?.scrollIntoView(),40)}
+ function how(){
+  const story=document.getElementById('how')
+  if(story){story.scrollIntoView();return}
+  go('')
+  setTimeout(()=>document.getElementById('how')?.scrollIntoView(),40)
+ }
  return <MotionConfig reducedMotion="user"><DemoContext.Provider value={s}><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.querySelector<HTMLElement>('main')?.focus()}}>Skip to content</a><header className={(page?'app-top ':'home-top ')+'top '+(scrolled?'frost':'')}><a className="brand" href="#/"><Echo/>Explain-Back</a><nav><button className="text" onClick={how}>How it works</button><a href="#/team">Sample project</a></nav><aside><small className="tag">Demo · synthetic data</small><button className="text" onClick={reset}>Reset demo</button></aside></header>{page&&<div className="app-wall"><Wallpaper/></div>}<main id="main" tabIndex={-1}><Appear key={page}>{page==='team'||page==='change'?<Team s={s} peer={peer} commit={()=>{set(change(s));go('change')}}/>:page==='check'?<Check s={s} edit={(p:Partial<Draft>)=>set({...s,draft:{...s.draft,...p}})} submit={()=>{set(finish(s));go('result',true)}}/>:page==='result'&&s.result?<Result s={s}/>:<Home s={s}/>}</Appear></main>{page==='change'&&s.rev===B&&<Sheet s={s} close={()=>{go('team',true);setTimeout(()=>document.querySelector<HTMLElement>('#commit')?.focus(),20)}}/>}{page!=='check'&&<footer>Team Larper · STACK 2026 · Case 1: Smarter Campus and Learning <small>Prototype with synthetic data. Built with AI assistance; see README.</small></footer>}<div role="status" className="toast">{toast}</div></DemoContext.Provider></MotionConfig>
 }

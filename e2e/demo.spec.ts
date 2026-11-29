@@ -94,6 +94,7 @@ test('pinned story advances and rewinds, evidence renders',async({page:p})=>{
  await p.setViewportSize({width:1920,height:1080});await p.goto('/')
  const active=(label:string)=>p.locator('.story nav [aria-current=step]').filter({hasText:label})
  await p.getByRole('button',{name:'How it works'}).click()
+ await expect(p.locator('.story h2')).toBeInViewport()
  await expect(active('Predict')).toBeVisible()
  const seek=async(i:number)=>{
   await p.locator('#how').evaluate((el,index)=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top+(el.clientHeight-innerHeight)*(index+.25)/5),i)
