@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.vercel-stage/
+test-results/
+playwright-report/
+screenshots/
+initial launch.tar
+.env*

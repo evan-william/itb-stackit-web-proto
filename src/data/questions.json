@@ -1,0 +1,193 @@
+{
+  "a1f3c9e": [
+    {
+      "kind": "Output",
+      "prompt": "What does this print?",
+      "snippet": "print(discounted_total(12000, 5, True))",
+      "lines": [
+        17,
+        20
+      ],
+      "options": [
+        {
+          "text": "54000",
+          "why": "That is only the 10% member discount. With 5 items, qty >= BULK_MIN_QTY is also true (5 >= 5), so another 5% comes off.",
+          "correct": false
+        },
+        {
+          "text": "51000",
+          "why": "",
+          "correct": true
+        },
+        {
+          "text": "57000",
+          "why": "That is only the 5% bulk discount. is_member is True, so the 10% member discount applies too.",
+          "correct": false
+        },
+        {
+          "text": "60000",
+          "why": "That means no discount at all. Two separate rules fire on this call.",
+          "correct": false
+        }
+      ],
+      "explanation": "Subtotal is 12000 × 5 = 60000. discount_pct adds 10 for the member and 5 because 5 >= 5, so pct = 15. 60000 × 15 // 100 = 9000, and 60000 − 9000 = 51000."
+    },
+    {
+      "kind": "Output",
+      "prompt": "What does this print?",
+      "snippet": "print(discounted_total(12345, 1, True))",
+      "lines": [
+        17,
+        20
+      ],
+      "options": [
+        {
+          "text": "11110",
+          "why": "That rounds the discount up to 1235. // floors, so the discount is 1234.",
+          "correct": false
+        },
+        {
+          "text": "11110.5",
+          "why": "That is the exact math (12345 × 0.9). But // is integer division, so no fractions appear and the result stays an int.",
+          "correct": false
+        },
+        {
+          "text": "11111",
+          "why": "",
+          "correct": true
+        },
+        {
+          "text": "12345",
+          "why": "A single item still gets the member discount. Only the bulk rule needs 5 or more items.",
+          "correct": false
+        }
+      ],
+      "explanation": "Subtotal is 12345. One item, member: pct = 10 (1 < 5, so no bulk). 12345 × 10 = 123450, and 123450 // 100 = 1234 (floored from 1234.5). 12345 − 1234 = 11111."
+    },
+    {
+      "kind": "Logic",
+      "prompt": "Which statement about discount_pct is true for every possible input?",
+      "snippet": "",
+      "lines": [
+        8,
+        14
+      ],
+      "options": [
+        {
+          "text": "It never returns more than 15.",
+          "why": "",
+          "correct": true
+        },
+        {
+          "text": "A member buying 5 or more items gets only the larger of the two discounts.",
+          "why": "The two rules are added, not compared. A member with 5+ items gets 10 + 5 = 15.",
+          "correct": false
+        },
+        {
+          "text": "Non-members never get a discount.",
+          "why": "The bulk rule applies to everyone. A non-member with 5 items gets 5.",
+          "correct": false
+        },
+        {
+          "text": "It returns 0 whenever qty is below 5.",
+          "why": "A member with 1 item gets 10. The member rule ignores quantity.",
+          "correct": false
+        }
+      ],
+      "explanation": "pct starts at 0, may add MEMBER_PCT (10), and may add BULK_PCT (5). The two additions are independent, so the only possible results are 0, 5, 10 and 15."
+    }
+  ],
+  "7d2e4b8": [
+    {
+      "kind": "Output",
+      "prompt": "What does this print?",
+      "snippet": "print(discounted_total(12000, 5, True))",
+      "lines": [
+        17,
+        20
+      ],
+      "options": [
+        {
+          "text": "54000",
+          "why": "",
+          "correct": true
+        },
+        {
+          "text": "51000",
+          "why": "That was the answer on a1f3c9e. Line 5 now says BULK_MIN_QTY = 6, so 5 items no longer get the bulk discount.",
+          "correct": false
+        },
+        {
+          "text": "57000",
+          "why": "That would be bulk-only. Bulk no longer applies at 5 items, but the member discount still does.",
+          "correct": false
+        },
+        {
+          "text": "60000",
+          "why": "A member always gets the member discount, so something comes off.",
+          "correct": false
+        }
+      ],
+      "explanation": "Subtotal is 60000. is_member adds 10. 5 >= 6 is False, so no bulk. pct = 10; 60000 × 10 // 100 = 6000; 60000 − 6000 = 54000."
+    },
+    {
+      "kind": "Output",
+      "prompt": "What does this print?",
+      "snippet": "print(discounted_total(10000, 6, False))",
+      "lines": [
+        17,
+        20
+      ],
+      "options": [
+        {
+          "text": "60000",
+          "why": "Six items now qualify for bulk: 6 >= 6 is True, so 5% comes off even for a non-member.",
+          "correct": false
+        },
+        {
+          "text": "57000",
+          "why": "",
+          "correct": true
+        },
+        {
+          "text": "54000",
+          "why": "That would need a 10% discount. A non-member does not get the member rule.",
+          "correct": false
+        }
+      ],
+      "explanation": "Subtotal is 60000. Not a member, so no 10. 6 >= 6, so pct = 5. 60000 × 5 // 100 = 3000, and 60000 − 3000 = 57000."
+    },
+    {
+      "kind": "Logic",
+      "prompt": "BULK_MIN_QTY changed from 5 to 6 on line 5. Which orders now cost a different total than before?",
+      "snippet": "",
+      "lines": [
+        5,
+        5
+      ],
+      "options": [
+        {
+          "text": "All orders with 5 or more items.",
+          "why": "Orders with 6 or more items still qualify for bulk, so their totals are unchanged.",
+          "correct": false
+        },
+        {
+          "text": "Only orders with exactly 5 items.",
+          "why": "",
+          "correct": true
+        },
+        {
+          "text": "Only orders from members with 5 or more items.",
+          "why": "Non-members lose the bulk discount at 5 items too.",
+          "correct": false
+        },
+        {
+          "text": "No orders. Only a constant changed, not a function.",
+          "why": "A function's behavior depends on the constants it reads. Five-item orders now cost more.",
+          "correct": false
+        }
+      ],
+      "explanation": "The bulk rule is now qty >= 6. Quantities of 6 or more behave as before and quantities under 5 never qualified, so only qty = 5 flips from 'bulk' to 'no bulk', for members and non-members alike."
+    }
+  ]
+}

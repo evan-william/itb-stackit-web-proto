@@ -1,0 +1,22 @@
+[
+  "\"\"\"Discount rules for Kampus Cart orders.\"\"\"",
+  "",
+  "MEMBER_PCT = 10",
+  "BULK_PCT = 5",
+  "BULK_MIN_QTY = 5",
+  "",
+  "",
+  "def discount_pct(qty, is_member):",
+  "    pct = 0",
+  "    if is_member:",
+  "        pct += MEMBER_PCT",
+  "    if qty >= BULK_MIN_QTY:",
+  "        pct += BULK_PCT",
+  "    return pct",
+  "",
+  "",
+  "def discounted_total(unit_price, qty, is_member):",
+  "    subtotal = unit_price * qty",
+  "    pct = discount_pct(qty, is_member)",
+  "    return subtotal - subtotal * pct // 100"
+]
