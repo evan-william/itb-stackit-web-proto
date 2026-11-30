@@ -71,6 +71,12 @@
 .revision-grid { grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
 .revision-editor,.revision-console { min-width: 0; background: #141830; border: 1px solid #323a56; border-radius: 20px; overflow: hidden; }
 .revision-editor header { display:flex; align-items:center; justify-content:space-between; gap: 8px; padding: 14px; border-bottom: 1px solid #323a56; }
+.revision-grid .tag { background:#252b43; color:#e4eaff; border-color:#697598; }
+.revision-editor .ln { color:#a5afc9; }
+.revision-editor .kw { color:#bfa7ff; }
+.revision-editor .fn { color:#8eacff; }
+.revision-editor .num { color:#8df2b8; }
+.revision-editor .str { color:#ffbca5; }
 .revision-console { padding: clamp(16px,2vw,30px); display: grid; gap: 10px; }
 .revision-console code { color: #e3e8ff; }
 .console-value { color: #8df2b8; font-size: clamp(38px,5vw,72px); font-weight: 350; }
@@ -100,9 +106,8 @@
 .stage .editor-preview { align-self: start; padding: 16px 16px 16px 0; }
 .stage .line-note { display: flex; flex-wrap: wrap; gap: 4px 12px; border-top: 1px solid #323a56; margin: 7px 0 0 13px; padding: 8px 0 0; line-height: 1.45; }
 .stage .line-note b { color: #91e9b2; }
-.stage .code-scroll pre > div { padding-right: 0; }
-.stage .lit { box-shadow: none; }
-.stage .lit .code-text { box-shadow: -3px 0 #7fa2ff; padding-left: 6px; }
+.stage .code-scroll pre > div { padding-right: 0; padding-left: 11px; }
+.stage .lit { box-shadow: inset 3px 0 #7fa2ff; }
 .stage .ln { width: auto; padding-right: 8px; }
 .change-sheet { background: #12152a; }
 .change-sheet::backdrop { background: #05060c9e; }
