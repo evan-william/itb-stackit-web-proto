@@ -22,7 +22,7 @@ export function Navigation({page}:{page:string}){
   let observer:IntersectionObserver|undefined
   const observe=()=>{
    observer?.disconnect()
-   const line=(bar.current?.offsetHeight||56)+28
+   const line=bar.current?.offsetHeight||56
    observer=new IntersectionObserver(()=>{
     const marker=targets.find(el=>{const bounds=el.getBoundingClientRect();return bounds.top<=line+2&&bounds.bottom>line})
     setDark(marker?.dataset.header==='dark')
@@ -46,14 +46,14 @@ export function Navigation({page}:{page:string}){
   requestAnimationFrame(()=>window.dispatchEvent(new Event('reveal-navigation')))
  }
  return <header ref={bar} className="navigation" data-route={page||'home'} data-scrolled={scrolled} data-hidden={hidden} data-theme={dark?'dark':'light'}>
-  <div className="navigation-inner"><div className="navigation-identity"><a className="brand" href="#/"><Echo/>Explain-Back</a>{page&&<a className="project-name" href="#/team">Kampus Cart</a>}</div>
+  <div className="navigation-identity"><a className="brand" href="#/"><Echo/>Explain-Back</a>{page&&<a className="project-name" href="#/team">Kampus Cart</a>}</div>
   {!page&&<nav aria-label="Explore Explain-Back">
    <button className="text" aria-current={active==='how'?'location':undefined} onClick={()=>jump('how')}>How it works</button>
-   <button className="text" aria-current={active==='revision'?'location':undefined} onClick={()=>jump('revision')}>One line changes</button>
+   <button className="text" aria-current={active==='evidence'?'location':undefined} onClick={()=>jump('evidence')}>Evidence</button>
    <a href="#/team">Sample project</a>
   </nav>}
-  <div className="navigation-action">{!page?<a className="btn navigation-try" href="#/check"><span className="wide-label">Try one question</span><span className="short-label">Try it</span></a>:page==='team'?<a href="#/">Overview</a>:<a href="#/team">Team coverage</a>}</div>
- </div></header>
+  <div className="navigation-action">{!page?<a className="btn navigation-try" href="#/check"><span className="wide-label">Try a question</span><span className="short-label">Try it</span></a>:page==='team'?<a href="#/">Overview</a>:<a href="#/team">Team coverage</a>}</div>
+ </header>
 }
 
 export function AboutDialog({close}:{close:()=>void}){
@@ -66,6 +66,7 @@ export function AboutDialog({close}:{close:()=>void}){
   <p>Simulated: a second teammate passing, the commit that changes BULK_MIN_QTY, and coverage for the other modules.</p>
   <p>Planned: connecting a real Python repository (up to eight modules), Gemini-written questions, Pyodide-verified outputs, Firebase sync, and a pilot with UKWMS teams.</p>
   <p>To start over, open Sample project and choose Restart sample project.</p>
+  <p className="about-credit">Team Larper · STACK 2026 · Case 1: Smarter Campus and Learning. The prototype uses synthetic sample data and was built with AI assistance.</p>
   <div className="actions"><button className="secondary" onClick={close}>Got it</button></div>
  </dialog>
 }
