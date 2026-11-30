@@ -89,7 +89,7 @@
 }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 15px max(20px, calc((100vw - 1240px) / 2)); background: #101222; }
 .footer-credit { display: flex; align-items: center; gap: 10px; }
-.footer-credit svg { width: 19px; height: 19px; flex: none; color: #b8c8ff; }
+.footer-credit .brand-mark { width: 22px; height: 22px; flex: none; }
 .site-footer small { color: #e7e9f5; font-size: 13px; }
 .site-footer small span { color: #bbbfd3; }
 .site-footer .footer-top { padding-inline: 10px; gap: 8px; color: #e7e9f5; }

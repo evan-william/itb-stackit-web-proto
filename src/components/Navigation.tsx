@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {Echo} from './Shared'
+import {BrandMark} from './Shared'
 
 export function Navigation({page}:{page:string}){
  const bar=useRef<HTMLElement>(null)
@@ -46,7 +46,7 @@ export function Navigation({page}:{page:string}){
   requestAnimationFrame(()=>window.dispatchEvent(new Event('reveal-navigation')))
  }
  return <header ref={bar} className="navigation" data-route={page||'home'} data-scrolled={scrolled} data-hidden={hidden} data-theme={dark?'dark':'light'}>
-  <div className="navigation-identity"><a className="brand" href="#/"><Echo/>Explain-Back</a>{page&&<a className="project-name" href="#/team">Kampus Cart</a>}</div>
+  <div className="navigation-identity"><a className="brand" href="#/"><BrandMark/>Explain-Back</a>{page&&<a className="project-name" href="#/team">Kampus Cart</a>}</div>
   {!page&&<nav aria-label="Explore Explain-Back">
    <button className="text" aria-current={active==='how'?'location':undefined} onClick={()=>jump('how')}>How it works</button>
    <button className="text" aria-current={active==='evidence'?'location':undefined} onClick={()=>jump('evidence')}>Evidence</button>

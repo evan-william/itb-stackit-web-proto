@@ -13,7 +13,7 @@ html { scroll-padding-top: 72px; }
 .navigation-identity, .navigation nav { display: flex; align-items: center; }
 .navigation-identity { gap: 12px; }
 .navigation .brand { font-size: 16px; gap: 8px; white-space: nowrap; }
-.navigation .brand svg { width: 20px; height: 20px; }
+.navigation .brand .brand-mark { width: 24px; height: 24px; flex: none; }
 .project-name { border-left: 1px solid #9096a3; padding-left: 12px; white-space: nowrap; }
 .navigation nav { gap: 28px; }
 .navigation nav a,.navigation nav button,.project-name,.navigation-action > a:not(.btn) {

@@ -3,7 +3,7 @@ import {flushSync} from 'react-dom'
 import {memo,useEffect,useRef} from 'react'
 import source from '../data/pricing.json'
 import {B,Revision} from '../domain/model'
-export function Echo(){return <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V6a3 3 0 0 1 2-3Z" stroke="currentColor" strokeWidth="1.6"/><path d="M20 9h1v10l1 3-5-3h-6v-2h5a4 4 0 0 0 4-4Z" fill="currentColor"/></svg>}
+export function BrandMark(){return <img className="brand-mark" src="./explain-back-mark.svg" width="24" height="24" alt=""/>}
 export function Tag({children}:{children:string}){return <small className={'tag '+children.split(' ')[0].toLowerCase()}>{children}</small>}
 export function Meter({ids,expired=false}:{ids:string[],expired?:boolean}){return <span className={'meter '+(expired?'expired':'')} aria-live="polite" aria-label={'Team coverage is now '+ids.length+' of 4'}>{[0,1,2,3].map(i=><i key={i} className={ids[i]?(ids[i]==='you'?'filled':'filled simulated'):''} />)}<b key={ids.length}>{ids.length}/4</b></span>}
 function tokens(line:string){return line.split(/("""[^"]*"""|\b(?:def|if|return|True|False)\b|\b\d+\b|\b\w+(?=\())/g).map((t,i)=><span key={i} className={i%2===0?'':t.startsWith('"')?'str':/^\d/.test(t)?'num':/^(def|if|return|True|False)$/.test(t)?'kw':'fn'}>{t}</span>)}

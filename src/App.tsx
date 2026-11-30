@@ -5,7 +5,7 @@ import {createContext,useEffect,useReducer,useState} from 'react'
 import {MotionConfig} from 'motion/react'
 import {useRoute,go} from './router'
 import {A,B,State,Draft,restore,fresh,finish,change,key} from './domain/model'
-import {Appear,Echo} from './components/Shared'
+import {Appear,BrandMark} from './components/Shared'
 import Home from './pages/Home'
 import Check from './pages/Check'
 import Result from './pages/Result'
@@ -43,7 +43,7 @@ export default function App(){
  window.scrollTo(0,0);const h=document.querySelector<HTMLElement>(page==='change'?'dialog h1':'main h1');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true})},[page])
  function peer(){const ids=s.passes[s.rev],next=['m2','m3','m4'].find(id=>!ids.includes(id));if(next){set({...s,passes:{...s.passes,[s.rev]:[...ids,next]}});notify('Simulated: another teammate passed. Team coverage is now '+(ids.length+1)+'/4.')}}
  return <MotionConfig reducedMotion="user"><DemoContext.Provider value={s}><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.querySelector<HTMLElement>('main')?.focus()}}>Skip to content</a><Navigation page={page}/>{page&&<div className="app-wall"><Wallpaper/></div>}<main id="main" className={page?"application-flow":undefined} tabIndex={-1}><Appear key={page}>{page==='team'||page==='change'?<Team s={s} restart={reset} openAbout={openAbout} peer={peer} commit={()=>{set(change(s));go('change')}}/>:page==='check'?<Check s={s} edit={(p:Partial<Draft>)=>set({...s,draft:{...s.draft,...p}})} submit={()=>{set(finish(s));go('result',true)}}/>:page==='result'&&s.result?<Result s={s}/>:<Home s={s} openAbout={openAbout}/>}</Appear></main>{page==='change'&&s.rev===B&&<Sheet s={s} close={()=>{go('team',true);setTimeout(()=>document.querySelector<HTMLElement>('#commit')?.focus(),20)}}/>}{page!=='check'&&<footer className="site-footer" data-header="dark"><div className="footer-inner">
-  <div className="footer-credit"><Echo/><small>© Explain-Back 2026 <span>· Code rehearsal for teams</span></small></div>
+  <div className="footer-credit"><BrandMark/><small>© Explain-Back 2026 <span>· Code rehearsal for teams</span></small></div>
   <button className="text footer-top" onClick={()=>{
    const heading=document.querySelector<HTMLElement>('main h1')
    heading?.focus({preventScroll:true})
