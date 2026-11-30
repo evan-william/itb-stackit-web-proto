@@ -106,7 +106,7 @@
 .stage .editor-preview { align-self: start; padding: 16px 16px 16px 0; }
 .stage .line-note { display: flex; flex-wrap: wrap; gap: 4px 12px; border-top: 1px solid #323a56; margin: 7px 0 0 13px; padding: 8px 0 0; line-height: 1.45; }
 .stage .line-note b { color: #91e9b2; }
-.stage .code-scroll pre > div { padding-right: 0; padding-left: 11px; }
+.stage .code-scroll pre > div { padding-right: 0; }
 .stage .lit { box-shadow: inset 3px 0 #7fa2ff; }
 .stage .ln { width: auto; padding-right: 8px; }
 .change-sheet { background: #12152a; }
@@ -162,7 +162,7 @@ html[data-motion=off] .coverage-chip,html[data-motion=off] .stage { transform:no
 }
 @media (max-width:499px){
  .stage .code-scroll pre { min-width:0;font-size:12px;line-height:18px; }
- .stage .code-scroll pre>div { grid-template-columns:22px minmax(0,1fr); }
+ .stage .code-scroll pre>div { grid-template-columns:22px minmax(0,1fr); padding-left:11px; }
  .stage .code-text {white-space:pre-wrap;overflow-wrap:anywhere;padding-inline-start:calc((var(--indent) + 2) * 1ch);text-indent:calc((var(--indent) + 2) * -1ch);}
 }
 @media (hover:none){
