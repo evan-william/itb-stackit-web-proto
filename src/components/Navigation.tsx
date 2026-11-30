@@ -46,14 +46,14 @@ export function Navigation({page}:{page:string}){
   requestAnimationFrame(()=>window.dispatchEvent(new Event('reveal-navigation')))
  }
  return <header ref={bar} className="navigation" data-route={page||'home'} data-scrolled={scrolled} data-hidden={hidden} data-theme={dark?'dark':'light'}>
-  <div className="navigation-identity"><a className="brand" href="#/"><Echo/>Explain-Back</a>{page&&<a className="project-name" href="#/team">Kampus Cart</a>}</div>
+  <div className="navigation-inner"><div className="navigation-identity"><a className="brand" href="#/"><Echo/>Explain-Back</a>{page&&<a className="project-name" href="#/team">Kampus Cart</a>}</div>
   {!page&&<nav aria-label="Explore Explain-Back">
    <button className="text" aria-current={active==='how'?'location':undefined} onClick={()=>jump('how')}>How it works</button>
-   <button className="text" aria-current={active==='evidence'?'location':undefined} onClick={()=>jump('evidence')}>Evidence</button>
+   <button className="text" aria-current={active==='revision'?'location':undefined} onClick={()=>jump('revision')}>One line changes</button>
    <a href="#/team">Sample project</a>
   </nav>}
-  <div className="navigation-action">{!page?<a className="btn navigation-try" href="#/check"><span className="wide-label">Try a question</span><span className="short-label">Try it</span></a>:page==='team'?<a href="#/">Overview</a>:<a href="#/team">Team coverage</a>}</div>
- </header>
+  <div className="navigation-action">{!page?<a className="btn navigation-try" href="#/check"><span className="wide-label">Try one question</span><span className="short-label">Try it</span></a>:page==='team'?<a href="#/">Overview</a>:<a href="#/team">Team coverage</a>}</div>
+ </div></header>
 }
 
 export function AboutDialog({close}:{close:()=>void}){
