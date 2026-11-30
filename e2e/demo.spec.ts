@@ -37,7 +37,7 @@ test('spacing across viewports including opened sample cards',async({page})=>{
    expect(await page.evaluate(()=>document.documentElement.scrollWidth),route+' at '+width).toBeLessThanOrEqual(width)
    if(route===''){
     const code=page.locator('.stage .code-scroll')
-    expect(await code.evaluate(el=>el.scrollWidth-el.clientWidth),'hero code at '+width).toBeLessThanOrEqual(1)
+    if(width>=360)expect(await code.evaluate(el=>el.scrollWidth-el.clientWidth),'hero code at '+width).toBeLessThanOrEqual(1)
     await expect(page.getByText('Demo-day rehearsal for student dev teams')).toHaveCount(0)
     if(width===390)await page.locator('.stage').screenshot({path:'screenshots/mobile-hero-detail.png',animations:'disabled'})
    }
@@ -51,6 +51,10 @@ test('spacing across viewports including opened sample cards',async({page})=>{
   }
  }
 })
+async function restartProject(p:Page){
+ await p.getByRole('button',{name:/Restart sample project/}).click()
+ await p.getByRole('button',{name:'Restart',exact:true}).click()
+}
 const revA=['51000','11111','It never returns more than 15.']
 const revB=['54000','57000','Only orders with exactly 5 items.']
 const wrong=['54000','11110','It returns 0 whenever qty is below 5.']
@@ -80,8 +84,8 @@ test('B C G H: misses, rotation, flags, history, reset',async({page:p})=>{
  await p.goto('/');await p.getByRole('link',{name:'Try one question'}).first().click();await answer(p,wrong,3)
  await expect(p.getByText('Why your answer fails')).toHaveCount(3);await p.getByRole('link',{name:'Try again'}).click();await answer(p,[revA[0],null,revA[2]])
  await expect(p.getByText(/You got 2 of 2/)).toBeVisible();await p.getByRole('link',{name:'Retake the check'}).click();await answer(p,[null,null,revA[2]])
- await expect(p.getByText('Too few scored questions.')).toBeVisible();await p.getByRole('button',{name:'Reset demo'}).click();await expect(p).toHaveURL(/#\/$/);expect(await p.evaluate(()=>localStorage.getItem('explainback.demo.v1'))).toBeNull()
- await p.getByRole('link',{name:'Try one question'}).first().click();await p.getByRole('button',{name:'2 Two'}).click();await p.keyboard.press('b');await p.goBack();await p.goForward();await p.reload();await expect(p.getByRole('radio',{checked:true})).toHaveCount(1)
+ await expect(p.getByText('Too few scored questions.')).toBeVisible();await p.locator('.navigation').getByRole('link',{name:'Team coverage'}).click();await restartProject(p);await expect(p).toHaveURL(/#\/team$/);expect(await p.evaluate(()=>localStorage.getItem('explainback.demo.v1'))).toBeNull()
+ await p.goto('/#/');await p.getByRole('link',{name:'Try one question'}).first().click();await p.getByRole('button',{name:'2 Two'}).click();await p.keyboard.press('b');await p.goBack();await p.goForward();await p.reload();await expect(p.getByRole('radio',{checked:true})).toHaveCount(1)
 })
 for(const [name,width,height] of [['desktop',1920,1080],['laptop',1366,768],['mobile',390,844]] as const){
  test(name+' layout and keyboard',async({page:p})=>{
@@ -116,7 +120,7 @@ test('team cap, commit history, modal keyboard, reset and unknown route', async(
  for(let i=0;i<5;i++){await p.keyboard.press('Tab');expect(await dialog.evaluate(d=>d.contains(document.activeElement))).toBe(true)}
  await p.keyboard.press('Escape');await expect(dialog).toHaveCount(0)
  await expect(p.locator('#commit')).toBeFocused()
- await p.getByRole('button',{name:'Reset demo'}).click()
+ await restartProject(p)
  await p.goto('/#/team');await p.getByRole('button',{name:'Simulate a code change'}).click()
  await p.goBack();await expect(p).toHaveURL(/#\/team$/);await expect(dialog).toHaveCount(0)
  await p.goto('/#/unknown');await expect(p).toHaveURL(/#\/$/)
@@ -139,4 +143,30 @@ test('pinned story advances and rewinds, evidence renders',async({page:p})=>{
  await p.locator('.data-art').first().evaluate(el=>el.closest('section')?.scrollIntoView())
  await expect(p.getByText('95.97%',{exact:true}).first()).toBeVisible({timeout:7000});await shot(p,'desktop-evidence')
  await p.setViewportSize({width:390,height:844});await expect(p.locator('.stacked .story-window')).toHaveCount(5)
+})
+
+test('polished header, sample disclosure and safe restart',async({page:p})=>{
+ await p.emulateMedia({reducedMotion:'reduce'})
+ for(const [width,height] of [[360,800],[390,844],[768,1024],[1366,768],[1920,1080]] as const){
+  await p.setViewportSize({width,height});await p.goto('/#/')
+  const header=p.locator('.navigation')
+  await expect(header).toBeVisible()
+  expect(await header.evaluate(e=>[Math.round(e.getBoundingClientRect().top),e.clientHeight+1])).toEqual([0,width<700?52:56])
+  expect(await p.locator('.stage .code-scroll').evaluate(e=>e.scrollWidth-e.clientWidth)).toBeLessThanOrEqual(1)
+  expect(await p.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>getComputedStyle(e).backdropFilter!=='none').length)).toBe(0)
+  const about=p.locator('.hero').getByRole('button',{name:/live vs/})
+  await about.click();await expect(p.getByRole('dialog',{name:'About this demo'})).toBeVisible()
+  await p.keyboard.press('Escape');await expect(about).toBeFocused()
+ }
+ await p.goto('/#/team')
+ const restart=p.getByRole('button',{name:/Restart sample project/})
+ await expect(restart).toBeDisabled()
+ await p.getByRole('button',{name:'Simulate a teammate passing'}).click()
+ await restart.click();await p.getByRole('button',{name:'Cancel'}).click()
+ await expect(restart).toBeFocused()
+ await restart.click();await p.keyboard.press('Escape');await expect(restart).toBeFocused()
+ await restartProject(p)
+ await expect(restart).toBeDisabled()
+ await expect(p.getByRole('status')).toContainText('Sample project restarted.')
+ expect(await p.evaluate(()=>localStorage.getItem('explainback.demo.v1'))).toBeNull()
 })

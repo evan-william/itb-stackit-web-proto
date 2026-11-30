@@ -7,3 +7,4 @@ playwright-report/
 screenshots/
 initial launch.tar
 .env*
+qa/

@@ -7,11 +7,11 @@ export function Echo(){return <svg width="23" height="23" viewBox="0 0 24 24" fi
 export function Tag({children}:{children:string}){return <small className={'tag '+children.split(' ')[0].toLowerCase()}>{children}</small>}
 export function Meter({ids,expired=false}:{ids:string[],expired?:boolean}){return <span className={'meter '+(expired?'expired':'')} aria-live="polite" aria-label={'Team coverage is now '+ids.length+' of 4'}>{[0,1,2,3].map(i=><i key={i} className={ids[i]?(ids[i]==='you'?'filled':'filled simulated'):''} />)}<b key={ids.length}>{ids.length}/4</b></span>}
 function tokens(line:string){return line.split(/("""[^"]*"""|\b(?:def|if|return|True|False)\b|\b\d+\b|\b\w+(?=\())/g).map((t,i)=><span key={i} className={i%2===0?'':t.startsWith('"')?'str':/^\d/.test(t)?'num':/^(def|if|return|True|False)$/.test(t)?'kw':'fn'}>{t}</span>)}
-export const Code=memo(function Code({rev,range,excerpt=false}:{rev:Revision,range:number[],excerpt?:boolean}){
+export const Code=memo(function Code({rev,range,excerpt=false,startLine=excerpt?17:1}:{rev:Revision,range:number[],excerpt?:boolean,startLine?:number}){
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>{const el=ref.current;if(!el||excerpt)return;const row=el.querySelector<HTMLElement>('[data-row="'+range[0]+'"]');if(row&&el.scrollHeight>el.clientHeight)el.scrollTop=Math.max(0,row.offsetTop-el.offsetTop-36)},[range[0],excerpt])
- return <div className="code-scroll" tabIndex={0} ref={ref} aria-label="Source code of cart/pricing.py"><span className="sr">Lines {range.join(' to ')} are highlighted</span><pre>{source.map((l,i)=>excerpt&&i<16?null:<div key={i} data-row={i+1} className={i+1>=range[0]&&i+1<=range[1]?'lit':''}><span aria-hidden="true" className="ln">{i===4&&rev===B?'• ':''}{i+1}</span><span className="code-text">{tokens(i===4&&rev===B?'BULK_MIN_QTY = 6':l)}</span></div>)}</pre></div>
-},(previous,next)=>previous.rev===next.rev && previous.excerpt===next.excerpt &&
+ return <div className="code-scroll" tabIndex={0} ref={ref} aria-label="Source code of cart/pricing.py"><span className="sr">Lines {range.join(' to ')} are highlighted</span><pre>{source.map((l,i)=>i+1<startLine?null:<div key={i} data-row={i+1} className={i+1>=range[0]&&i+1<=range[1]?'lit':''}><span aria-hidden="true" className="ln">{i===4&&rev===B?'• ':''}{i+1}</span><span className="code-text">{tokens(i===4&&rev===B?'BULK_MIN_QTY = 6':l)}</span></div>)}</pre></div>
+},(previous,next)=>previous.rev===next.rev && previous.excerpt===next.excerpt && previous.startLine===next.startLine &&
  previous.range[0]===next.range[0] && previous.range[1]===next.range[1])
 export function Jump({to,children,secondary=false}:{to:string,children:React.ReactNode,secondary?:boolean}){return <a className={'btn '+(secondary?'secondary':'')} href={'#/'+to} onClick={event=>{
  if(to!=='check'||!['','#/'].includes(location.hash)||!document.startViewTransition||
