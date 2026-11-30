@@ -4,71 +4,76 @@ import {A,B} from '../domain/model'
 import {Code,Meter} from './Shared'
 
 const scenes=[
- {title:'Predict',copy:'Set a baseline before you read the questions. You’ll compare it with your result at the end.',mode:'Private prediction',color:'violet'},
- {title:'Answer alone',copy:'Trace the code and choose what it returns. Each answer stays private.',mode:'Closed-book question',color:'blue'},
- {title:'See why',copy:'Check the reasoning against the code, then compare your score with your prediction.',mode:'Private review',color:'mint'},
- {title:'Share a count',copy:'Passing adds one person to module coverage. The team dashboard shows only the total.',mode:'Team coverage',color:'blue'},
- {title:'Expire on change',copy:'An answer belongs to a revision. When the code changes, the updated module needs a fresh check.',mode:'Revision history',color:'coral'},
+ {title:'Predict',headline:'“I think I’ll get two right.”',copy:'Before seeing the questions, you make a private guess. At the end, you’ll see how close you were.',mode:'Before the check',color:'violet'},
+ {title:'Answer alone',headline:'“What will this return?”',copy:'Follow the highlighted line and pick an answer. This is the first of three questions.',mode:'Question 1 of 3',color:'blue'},
+ {title:'See why',headline:'“Ah, both discounts apply.”',copy:'The review shows exactly where the number comes from. Your actual score was one higher than your guess.',mode:'Private review',color:'mint'},
+ {title:'Share a count',headline:'One more person can explain it.',copy:'Your pass adds one to module coverage. Your name, answers, and score stay in your own view.',mode:'After passing',color:'blue'},
+ {title:'Expire on change',headline:'One line changes the answer.',copy:'The bulk discount now starts at six items. The old pass expires, so the team checks the new revision.',mode:'After a code change',color:'coral'},
 ] as const
 
 function Predict(){
- return <div className="walk-predict">
-  <div className="walk-prediction"><span>Your prediction</span><strong>2<span>/3</span></strong><small>Two correct answers</small></div>
-  <div className="walk-scale">{['None','One','Two','All three'].map((label,index)=><div key={label} className={index===2?'is-selected':''} style={{'--step':index} as React.CSSProperties}><b>{index}</b><span>{label}</span>{index===2&&<span className="walk-check" aria-label="Selected">✓</span>}</div>)}</div>
-  <div className="walk-footnote"><span className="walk-dot" aria-hidden="true"/>Saved privately until the results are ready.</div>
+ return <div className="scene-predict">
+  <div className="scene-scale-label">How many will you get right?</div>
+  <div className="scene-scale" aria-label="Prediction: 2 out of 3">
+   <div className="scene-scale-track" aria-hidden="true"><i/><b/></div>
+   <div className="scene-scale-ticks">{[0,1,2,3].map(n=><span key={n} data-target={n===2}>{n}</span>)}</div>
+  </div>
+  <div className="scene-prediction"><strong>2<span>/3</span></strong><span className="scene-caption">Prediction saved privately</span></div>
  </div>
 }
 
 function Answer(){
- return <div className="walk-split walk-answer">
-  <div className="walk-editor"><small>Lines 17–20</small><Code rev={A} range={[20,20]} excerpt/></div>
-  <div className="walk-question"><small>Question 1 of 3</small><h4>What does this print?</h4><code>discounted_total(12000, 5, True)</code>
-   <ol className="walk-options">{[54000,51000,57000,60000].map((value,index)=><li key={value} className={value===51000?'is-selected':''}><span>{'ABCD'[index]}</span><b>{value}</b>{value===51000&&<span className="walk-check" aria-label="Selected">✓</span>}</li>)}</ol>
-  </div>
+ return <div className="scene-answer">
+  <div className="scene-call"><span>Run this in your head</span><code>discounted_total(12000, 5, True)</code></div>
+  <div className="walk-editor"><Code rev={A} range={[20,20]} excerpt/></div>
+  <div className="scene-trace" aria-hidden="true"><i/>↓</div>
+  <div className="scene-choices" aria-label="Answer choices">{[54000,51000,57000,60000].map(value=><span key={value} data-selected={value===51000}>{value}{value===51000&&<b aria-label="Selected">✓</b>}</span>)}</div>
  </div>
 }
 
 function Review(){
- return <div className="walk-split walk-review">
-  <div className="walk-score"><div className="walk-score-ring"><strong>3<span>/3</span></strong></div><b>One better than predicted</b><small>Predicted 2 · Actual 3</small></div>
-  <div className="walk-reason"><small className="walk-positive">✓ Correct · Question 1</small><h4>Both discounts apply.</h4><dl>
-    <div><dt>Subtotal · 12000 × 5</dt><dd>60000</dd></div>
-    <div><dt>Member 10% + bulk 5%</dt><dd>−9000</dd></div>
-    <div className="walk-total"><dt>Return value</dt><dd>51000</dd></div>
-   </dl></div>
+ return <div className="scene-review">
+  <div className="scene-math" aria-label="60000 minus 9000 equals 51000">
+   <div><span>Subtotal</span><strong>60000</strong><small>12000 × 5</small></div><b aria-hidden="true">−</b>
+   <div><span>Discount</span><strong>9000</strong><small>10% member + 5% bulk</small></div><b aria-hidden="true">=</b>
+   <div className="scene-total"><span>Correct answer</span><strong>51000</strong><small>✓ Matches your choice</small></div>
+  </div>
+  <div className="scene-score"><span>Predicted <b>2/3</b></span><i aria-hidden="true">→</i><span>Actual <b>3/3</b></span></div>
  </div>
 }
 
 function Coverage(){
- return <div className="walk-split walk-coverage">
-  <div className="walk-private"><small>Private result</small><div><strong>3/3</strong><span className="walk-positive">Passed</span></div><dl>{['Name','Answers','Score'].map(label=><div key={label}><dt>{label}</dt><dd aria-label="Private"><i aria-hidden="true"/></dd></div>)}</dl></div>
-  <div className="walk-team"><small>Visible to the team</small><code>cart/pricing.py</code><Meter ids={['you']}/><div className="walk-bars" aria-hidden="true">{[0,1,2,3].map(i=><i key={i}/>)}</div><p>One teammate can explain this module.</p></div>
+ return <div className="scene-coverage">
+  <div className="scene-private"><span>Your private result</span><strong>3/3</strong><small>✓ Passed</small><em>Name · Answers · Score</em></div>
+  <div className="scene-transfer"><span>Only +1</span><div aria-hidden="true"><i/></div></div>
+  <div className="scene-team"><span>Team coverage</span><div className="scene-meter"><Meter ids={['you']}/><span className="scene-count-before" aria-hidden="true"><Meter ids={[]}/></span></div><small>cart/pricing.py</small></div>
  </div>
 }
 
 function Revision(){
- return <div className="walk-revision">
-  <div className="walk-diff"><small>Line 5 · Minimum bulk quantity</small><pre><del>− BULK_MIN_QTY = 5</del><ins>+ BULK_MIN_QTY = 6</ins></pre></div>
-  <div className="walk-revision-values">
-   <div><small>Revision {A}</small><strong>51000</strong><span>1/4 coverage</span></div>
-   <span className="walk-arrow" aria-hidden="true">→</span>
-   <div><small>Revision {B}</small><strong>54000</strong><span className="walk-expired">0/4 · Re-check needed</span></div>
+ return <div className="scene-revision">
+  <div className="scene-diff"><span>Line 5 · Bulk threshold</span><pre><del>− BULK_MIN_QTY = 5</del><ins>+ BULK_MIN_QTY = 6</ins></pre></div>
+  <div className="scene-versions">
+   <div className="scene-prior"><span>{A} · Previous</span><strong>51000</strong><small>1/4 · Expired</small></div>
+   <b aria-hidden="true">→</b>
+   <div className="scene-next"><span>{B} · New</span><strong>54000</strong><small>0/4 · Re-check needed</small></div>
   </div>
  </div>
 }
 
 const visuals=[Predict,Answer,Review,Coverage,Revision]
 
-function Frame({index,stacked=false}:{index:number,stacked?:boolean}){
+function Frame({index}:{index:number}){
  const scene=scenes[index],Visual=visuals[index]
- const ref=useRef<HTMLElement>(null)
- const visible=useInView(ref,{once:true,amount:.25})
- return <article ref={stacked?ref:undefined} className="story-window walk-frame" data-accent={scene.color} data-visible={!stacked||visible}>
-  <header><span className="traffic" aria-hidden="true"><i/><i/><i/></span><code>cart/pricing.py</code><span className="walk-mode">{scene.mode}</span></header>
+ const ref=useRef<HTMLElement>(null),[replay,setReplay]=useState(0)
+ const visible=useInView(ref,{once:true,amount:.3})
+ return <article ref={ref} className="story-window walk-frame" data-accent={scene.color} data-visible={visible}>
+  <header><code>cart/pricing.py</code><span className="walk-mode">{scene.mode}</span></header>
   <div className="walk-content">
-   <div className="walk-description"><h3>{scene.title}</h3><p>{scene.copy}</p></div>
-   <div className="walk-visual"><Visual/></div>
+   <div className="walk-description"><h3>{scene.title}</h3><p className="scene-headline">{scene.headline}</p><p className="scene-copy">{scene.copy}</p></div>
+   <div className="walk-visual" key={replay}><Visual/><div className="scene-progress" aria-hidden="true"/></div>
   </div>
+  <button className="text scene-replay" type="button" onClick={()=>setReplay(n=>n+1)}><span aria-hidden="true">↻</span> Replay scene</button>
  </article>
 }
 
@@ -85,7 +90,7 @@ export function Story(){
  if(pinned)return <PinnedStory/>
  return <section id="how" className="story walkthrough" data-layout="stacked" data-header="dark">
   <div className="walk-intro"><h2>One session, five moments.</h2><p>A sample check, from your first guess to the next code revision.</p></div>
-  <div className="stacked">{scenes.map((scene,index)=><Frame key={scene.title} index={index} stacked/>)}</div>
+  <div className="stacked">{scenes.map((scene,index)=><Frame key={scene.title} index={index}/>)}</div>
  </section>
 }
 
