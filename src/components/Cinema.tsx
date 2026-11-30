@@ -1,7 +1,7 @@
 import type {OpenAbout} from './Navigation'
 import * as m from 'motion/react-m'
-import {useEffect,useRef,useState,useId,useSyncExternalStore} from 'react'
-import {useInView,useReducedMotion,useScroll,useMotionValueEvent} from 'motion/react'
+import {useEffect,useRef,useState,useId} from 'react'
+import {useInView,useReducedMotion} from 'motion/react'
 import {Code,Meter,Actions,Tag} from './Shared'
 import {A,State} from '../domain/model'
 
@@ -41,39 +41,5 @@ export function CinemaHero({s,openAbout}:{s:State,openAbout:OpenAbout}){
  <div className="theatre" key={replay}><div className="window stage"><header><span className="traffic" aria-hidden="true"><i/><i/><i/></span><div className="stage-file"><code>cart/pricing.py</code><Tag>{'rev '+s.rev}</Tag></div><small className="scene-label">Illustrated scene</small><button className="text replay" onClick={()=>setReplay(replay+1)}>↻ Replay scene</button></header><div className="stagegrid"><div className="editor-preview"><Code rev={s.rev} range={[20,20]} excerpt/><small className="line-note"><span>Line 20</span> Where the total is calculated</small></div><div className="lecturer"><small>Lecturer asks</small><blockquote>“Why does this return {s.rev===A?'51000':'54000'} for five items?”</blockquote><div className="people">{['?','?','…','?'].map((v,i)=><i key={i}>{v}</i>)}</div><small>Pointing at one of four teammates</small></div></div></div>
  <aside className="count coverage-chip"><Meter ids={ids}/><small>can explain this module</small></aside>
  </div></section>
-}
-const titles=['Predict','Answer alone','See why','Share a count','Expire on change']
-const copy=['Guess your score before you answer. The gap is the point.','Read the real code. Answer closed-book, no AI.','Your result is private, with the reasoning behind each answer.','Your team sees how many people passed. Never who.',"When a module’s code changes, old results expire and a re-check is requested."]
-function Frame({i}:{i:number}){return <article className="story-window"><header><span className="traffic"><i/><i/><i/></span><code>cart/pricing.py</code></header><div className="story-body"><div className="story-description"><h3>{titles[i]}</h3><p>{copy[i]}</p></div><div className="story-visual">{[
- <div className="story-chips">{[0,1,2,3].map(n=><b key={n} className={n===2?'chosen':''}>{n}</b>)}</div>,
- <div className="story-q"><Code rev={A} range={[17,20]} excerpt startLine={8}/><div><Tag>Closed-book · no AI</Tag><h4>What does this print?</h4><code>discounted_total(12000, 5, True)</code>{['54000','51000','57000','60000'].map(v=><div className="story-opt" key={v}>{v}</div>)}</div></div>,
- <><div className="track">{[0,1,2,3].map(n=><i key={n} className={n===2?'pred':n===3?'actual':''}>{n}</i>)}</div><p>Predicted 2 · Actual 3</p><code>Subtotal 60000<br/>Discount 15%<br/>Total 51000</code></>,
- <><div className="people">{['?','?','…','?'].map((v,j)=><i key={j}>{v}</i>)}</div><Meter ids={['you']}/><div className="privacy-preview"><b>♧ Private to each person</b>{['Names','Answers','Scores'].map(label=><span key={label}>{label}<i aria-hidden="true"/></span>)}</div></>,
- <><pre className="diff"><del>− BULK_MIN_QTY = 5</del><ins>+ BULK_MIN_QTY = 6</ins></pre><strong className="output-change">51000 → 54000</strong><div className="expiry"><Meter ids={[]} expired/><Tag>Expired</Tag></div><p>Re-check requested for cart/pricing.py</p></>
- ][i]}</div></div></article>}
-const storyQuery='(min-width:1100px) and (prefers-reduced-motion:no-preference)'
-const isPinned=()=>matchMedia(storyQuery).matches
-function subscribeToStoryLayout(onChange:()=>void){
- const query=matchMedia(storyQuery)
- query.addEventListener('change',onChange)
- return ()=>query.removeEventListener('change',onChange)
-}
-export function Story(){
- const pinned=useSyncExternalStore(subscribeToStoryLayout,isPinned)
- if(pinned)return <PinnedStory/>
- return <section id="how" className="story" data-header="dark"><div className="pin"><div className="story-light"/><h2>One session, five moments.</h2><div className="story-layout"><div className="stacked">{titles.map((title,index)=><Frame key={title} i={index}/>)}</div></div></div></section>
-}
-function PinnedStory(){
- const ref=useRef<HTMLElement>(null),[index,set]=useState(0),reduce=useReducedMotion()
- const currentScene=useRef(0)
- const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']})
- useMotionValueEvent(scrollYProgress,'change',value=>{
-   const next=Math.min(4,Math.max(0,Math.floor(value*5)))
-   if(next!==currentScene.current){
-     currentScene.current=next
-     set(next)
-   }
- })
- return <section ref={ref} id="how" className="story" data-header="dark"><h2>One session, five moments.</h2><div className="pin"><div className="story-light"/><div className="story-layout"><nav>{titles.map((t,i)=><button key={t} aria-current={i===index?'step':undefined} onClick={()=>{const el=ref.current!;window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+(el.offsetHeight-window.innerHeight)*(i+.18)/5})}}>{t}</button>)}</nav><div className="single" key={index}><Frame i={index}/></div></div></div></section>
 }
 export function DataArt({index}:{index:number}){return <m.div initial="hidden" whileInView="show" viewport={{once:true,amount:.4}} className="data-art" aria-hidden="true">{index===0?<div className="matrix">{Array.from({length:100},(_,i)=><m.i key={i} variants={{hidden:{opacity:.15},show:{opacity:i<96?1:.12,transition:{delay:i*.006}}}}/>)}</div>:index===1?<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e7e6f5" strokeWidth="9"/><m.circle cx="50" cy="50" r="42" fill="none" stroke="#795ae1" strokeWidth="9" transform="rotate(-90 50 50)" variants={{hidden:{pathLength:0},show:{pathLength:.95,transition:{duration:.9}}}}/></svg>:<div className="bars">{[100,83].map(v=><m.i key={v} style={{width:v+'%'}} variants={{hidden:{scaleX:0},show:{scaleX:1}}}>{v}</m.i>)}</div>}</m.div>}
