@@ -38,8 +38,6 @@ html { scroll-padding-top: 72px; }
 .hero .lead .about-trigger { display: block; margin-inline: auto; min-height: 36px; }
 .hero .theatre { margin: 22px auto 0; width: min(1120px, calc(100% - 16px)); }
 .stage > header { min-height: 44px; }
-.stage .replay { margin-left: 0; }
-.scene-label { margin-left: auto; white-space: nowrap; font-size: 12px; }
 .stagegrid { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
 .stage .code-scroll { overflow-x: auto; scrollbar-width: none; }
 .stage .code-scroll::-webkit-scrollbar,.story-q .code-scroll::-webkit-scrollbar { display: none; }
@@ -132,8 +130,6 @@ html { scroll-padding-top: 72px; }
  .hero .theatre { width: 100%; margin-top: 16px; }
  .stage > header { padding: 6px; gap: 3px 7px; flex-wrap: wrap; }
  .stage-file { flex-wrap: nowrap; gap: 6px; }
- .stage .replay { margin-left: auto; }
- .scene-label { order: 3; flex-basis: 100%; margin-left: 0; }
  .stage .code-scroll pre { font-size: clamp(8.9px,calc((100vw - 70px) / 31),11px); line-height: 18px; }
  .stage .code-scroll pre > div { grid-template-columns: 22px max-content; padding-right: 5px; }
  .lecturer blockquote { font-size: 19px; line-height: 26px; }
