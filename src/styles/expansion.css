@@ -163,3 +163,37 @@ html[data-motion=off] .coverage-chip,html[data-motion=off] .stage { transform:no
 @media (hover:none){
  .btn:hover,button:hover,.question label:hover { transform:none; }
 }
+
+.architecture { background: #11142a!important; }
+.pipeline,.validation-list { list-style: none; padding: 0; margin: clamp(32px,5vw,64px) 0 28px; display: grid; gap: 16px; }
+.pipeline { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.pipeline li { min-width:0; border-top:1px solid #60688b; padding: 18px 0 0; }
+.pipeline li h3 { margin: 6px 0 12px; }
+.pipeline li p { font-size: 15px; }
+.pipeline li small { display: block; margin-top:20px; }
+.pipeline li small b { display: block; color: #f2f4ff; margin-bottom: 4px; }
+.pipeline-point { font-size: 20px!important; color:#d5dcfe; }
+.pipeline-key { display:flex; flex-wrap: wrap; gap: 8px 14px; }
+.validation-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 24px; }
+.validation-list li { padding-left: 18px; border-left: 1px solid #ccd4e7; }
+.validation-list li code { display:block; margin-top: 16px; }
+.validation-list li h3 { margin-bottom: 10px; }
+.measure-number { display:block; margin-bottom: 15px; color: #454e75; font-size: 27px; }
+.faq-wrap { max-width: 820px; }
+.faq-wrap h2 { margin-bottom: clamp(30px,4vw,50px); }
+.faq-wrap details { border-block-start:1px solid #d8dfeb; padding-block: 12px; }
+.faq-wrap details:last-child { border-bottom:1px solid #d8dfeb; }
+.faq-wrap summary { min-height: 44px; font-size: 17px; padding-block:10px; }
+.faq-wrap details p { margin: 5px 0 12px 18px; }
+.exp-section.dark .restart-popover { color: var(--ink); }
+.private-lock { vertical-align: -1px; }
+:root:not([data-motion=off]) .revision-expired { animation: revision-stamp .4s ease-out both; }
+:root:not([data-motion=off]) .console-value { animation: console-in .32s ease-out both; }
+@keyframes revision-stamp { from { opacity:0;transform:scale(1.15) rotate(-4deg) } to { opacity:1;transform:scale(1) rotate(-2deg) } }
+@keyframes console-in { from { opacity:.5; transform:translateY(8px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce) { .revision-expired,.console-value { animation:none!important } }
+@media (max-width:1359px) { .pipeline {grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:767px) {
+ .pipeline,.validation-list { grid-template-columns:1fr; gap:18px; }
+ .validation-list li { border-left:none; border-top:1px solid #ccd4e7; padding:12px 0 0; }
+}

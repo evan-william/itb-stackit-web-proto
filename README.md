@@ -45,6 +45,11 @@ One module is playable and four show sample data. The bank is fixed and the answ
 - The development server uses port 4173. The browser tests serve a production build on port 4175.
 - Original Cluely reference downloads and previous static prototype assets are outside the Vite application and are excluded from the production build.
 
+- The landing examples are local to their sections. A visitor's saved revision changes only after the explicit **Re-check cart/pricing.py** action and, if older progress exists, confirmation.
+- The pricing comparison uses a unit price of 12000 and validates quantities 0 through 50 for members and non-members with CPython. The architecture and validation sections distinguish the working browser experience from planned integration and pilot work.
+- **Practice, privately** is the sole pinned story. Tablet, mobile, OS reduced motion, and the temporary `?motion=off` or `?still=1` QA mode use the stacked layout. The URL setting is not saved.
+- App state keeps the existing hash routes and storage key. The hero and examples reuse the existing data, with wrapped code where space is limited.
+
 ## Attribution
 
 Implementation by Codex; prompt authored with Claude. Team review of the submitted content is pending confirmation. React 18, Vite, Motion, TypeScript, Vitest and Playwright support this implementation. Geist and Geist Mono are self-hosted Fontsource variable fonts under the SIL Open Font License. Research references appear under Sources on the home page.

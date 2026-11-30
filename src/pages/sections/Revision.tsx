@@ -27,7 +27,7 @@ export default function Revision({requiresConfirmation,apply}:{requiresConfirmat
    <article className="revision-console">
     <small>Call</small><code>discounted_total(12000, 5, True)</code>
     <small>Returns</small><strong className="console-value" key={step===4?'running':step>=5?'new':'old'}>{step===4?'Running…':discountedTotal(12000,5,true,step>=5?B:A)}</strong>
-    <div className="proof line"><Meter ids={expired?[]:['you','m2']} expired={expired}/>{step>=7&&<Tag>Expired</Tag>}</div>
+    <div className="proof line"><Meter ids={expired?[]:['you','m2']} expired={expired}/>{step>=7&&<span className="revision-expired"><Tag>Expired</Tag></span>}</div>
     <small>{expired?'Earlier passes no longer count.':'2 teammates passed on a1f3c9e'}</small>
     {done&&<div className="revision-result"><p>Your answer of 51000 was right on a1f3c9e. On 7d2e4b8 it is 54000.</p><p>No function body changed. Only line 5 did.</p></div>}
    </article>

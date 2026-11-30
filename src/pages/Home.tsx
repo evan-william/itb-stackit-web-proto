@@ -1,3 +1,4 @@
+import {FAQ,Validation} from './sections/Closure'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import type {ReactNode} from 'react'
 import type {OpenAbout} from '../components/Navigation'
@@ -7,6 +8,7 @@ import {A,fresh,State} from '../domain/model'
 const Problem=lazy(()=>import('./sections/Problem'))
 const Views=lazy(()=>import('./sections/Views'))
 const Revision=lazy(()=>import('./sections/Revision'))
+const Build=lazy(()=>import('./sections/Build'))
 const Recheck=lazy(()=>import('./sections/Recheck'))
 function Deferred({id,theme='light',children}:{id:string,theme?:string,children:ReactNode}){
  const ref=useRef<HTMLElement>(null),[ready,setReady]=useState(false)
@@ -16,7 +18,7 @@ function Deferred({id,theme='light',children}:{id:string,theme?:string,children:
   observer.observe(ref.current!)
   return ()=>observer.disconnect()
  },[ready])
- return <section ref={ref} id={id} className={'exp-section '+theme} data-header={theme==='dark'?'dark':'light'}>
+ return <section ref={ref} id={id} className={'exp-section '+theme} data-header={theme.split(' ').includes('dark')?'dark':'light'}>
   {ready?<Suspense fallback={<div className="exp-placeholder"/>}><div className="exp-wrap">{children}</div></Suspense>:<div className="exp-placeholder"/>}
  </section>
 }
@@ -33,6 +35,8 @@ export default function Home({s,openAbout,applyRevision}:{s:State,openAbout:Open
  <Deferred id="views" theme="tint"><Views/></Deferred>
  <Deferred id="revision" theme="dark"><Revision requiresConfirmation={s.rev===A&&JSON.stringify(s)!==JSON.stringify(fresh())} apply={applyRevision}/></Deferred>
  <Deferred id="recheck"><Recheck/></Deferred>
+ <Deferred id="build" theme="dark architecture"><Build/></Deferred>
+ <Validation/>
  <section id="ledger" className="exp-section tint ledger-block" data-header="light"><div className="exp-wrap">
   <h2>What runs, what's simulated, what's planned.</h2>
   <table className="capabilities"><thead><tr><th scope="col">Capability</th><th scope="col">Where to see it</th></tr></thead>
@@ -41,5 +45,6 @@ export default function Home({s,openAbout,applyRevision}:{s:State,openAbout:Open
    </tbody>)}
   </table>
  </div></section>
+ <FAQ/>
  <section className="exp-section exp-cta" id="cta" data-header="light"><Wallpaper/><div className="exp-wrap"><h2>Which part of your code needs a second explainer?</h2><Actions/></div></section></>
 }

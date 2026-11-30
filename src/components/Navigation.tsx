@@ -22,7 +22,7 @@ export function Navigation({page}:{page:string}){
   let observer:IntersectionObserver|undefined
   const observe=()=>{
    observer?.disconnect()
-   const line=bar.current?.offsetHeight||56
+   const line=(bar.current?.offsetHeight||56)+16
    observer=new IntersectionObserver(()=>{
     const marker=targets.find(el=>{const bounds=el.getBoundingClientRect();return bounds.top<=line+2&&bounds.bottom>line})
     setDark(marker?.dataset.header==='dark')

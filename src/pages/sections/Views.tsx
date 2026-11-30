@@ -11,7 +11,7 @@ export default function Views(){
  <small>Example team. In the product you only ever see your own result.</small>
  <div className="editorial example-columns">
   <article className="exp-panel personal-example" key={person} data-testid="private-example">
-   <h3><span aria-hidden="true" className="private-lock">▣</span> Private to {people[person]}</h3>
+   <h3><svg aria-hidden="true" className="private-lock" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 1 1 6 0v3"/></svg> Private to {people[person]}</h3>
    {result?<><div className="personal-score"><strong>{result.score}/3</strong><Tag>{result.passed?'Passed':'Not yet'}</Tag></div>
    <p>You predicted {result.prediction}. You got {result.score}. {result.prediction===result.score?'Your prediction matched.':result.prediction<result.score?'You underestimated by '+(result.score-result.prediction)+'.':'You overestimated by '+(result.prediction-result.score)+'.'}</p>
    <ol className="private-review">{result.review.map(({question,option},i)=><li key={i}><b>Q{i+1} · Chose {option.text}</b><p>{option.correct?'Correct. '+question.explanation:'Correct is '+question.options.find(entry=>entry.correct)?.text+'. '+option.why}</p></li>)}</ol></>:<p>Hasn't taken the check yet.</p>}
