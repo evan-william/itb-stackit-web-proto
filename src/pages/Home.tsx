@@ -5,11 +5,16 @@ import type {OpenAbout} from '../components/Navigation'
 import {CinemaHero,Story,DataArt,Wallpaper} from '../components/Cinema'
 import {Actions,Tag} from '../components/Shared'
 import {A,fresh,State} from '../domain/model'
-const Problem=lazy(()=>import('./sections/Problem'))
-const Views=lazy(()=>import('./sections/Views'))
-const Revision=lazy(()=>import('./sections/Revision'))
-const Build=lazy(()=>import('./sections/Build'))
-const Recheck=lazy(()=>import('./sections/Recheck'))
+const loadProblem=()=>import('./sections/Problem')
+const loadViews=()=>import('./sections/Views')
+const loadRevision=()=>import('./sections/Revision')
+const loadBuild=()=>import('./sections/Build')
+const loadRecheck=()=>import('./sections/Recheck')
+const Problem=lazy(loadProblem)
+const Views=lazy(loadViews)
+const Revision=lazy(loadRevision)
+const Build=lazy(loadBuild)
+const Recheck=lazy(loadRecheck)
 function Deferred({id,theme='light',children}:{id:string,theme?:string,children:ReactNode}){
  const ref=useRef<HTMLElement>(null),[ready,setReady]=useState(false)
  useEffect(()=>{
@@ -29,6 +34,21 @@ const ledger=[
 ] as const
 const sources=[['UKWMS · Newsletter Totus Tuus 5.13','https://repositori.ukwms.ac.id/id/eprint/46266/1/Newsletter%20Totus%20Tuus%20Vol.%205.13.pdf'],['Chegg · Global Student Survey 2025','https://8dfb1bf9-2f43-45af-abce-2877b9157e2c.usrfiles.com/ugd/8dfb1b_2d132a015d2a405893643b746d1bdf56.pdf'],['Bastani et al. · PNAS, 2025','https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/'],['Forney · PostCommit, ASEE 2026','https://peer.asee.org/postcommit-genai-powered-code-to-concept-assessment-for-computer-science-students.pdf'],['Classmoji','https://github.com/classmoji/classmoji']]
 export default function Home({s,openAbout,applyRevision}:{s:State,openAbout:OpenAbout,applyRevision:()=>void}){
+ useEffect(()=>{
+  if(!window.requestIdleCallback)return
+  const pending=[loadProblem,loadViews,loadRevision,loadRecheck,loadBuild]
+  let canceled=false
+  let idle=0
+  const warmNext=()=>{
+   const load=pending.shift()
+   if(canceled||!load)return
+   void load().catch(()=>{}).finally(()=>{
+    if(!canceled&&pending.length)idle=window.requestIdleCallback(warmNext)
+   })
+  }
+  idle=window.requestIdleCallback(warmNext)
+  return ()=>{canceled=true;window.cancelIdleCallback(idle)}
+ },[])
  return <><CinemaHero s={s} openAbout={openAbout}/><Deferred id="problem"><Problem/></Deferred>
  <section className="exp-section evidence white" id="evidence" data-header="light"><div className="exp-wrap"><h2>The gap stays hidden until someone is asked.</h2><div className="thirds">{[['95.97%','of UKWMS students have used AI, mostly for coursework. [1]'],['95%','of Indonesian undergraduates surveyed (n=701) used generative AI for study, the highest in a 15-country survey. [2]'],['17% lower','scores for high-school maths students (about 1,000, randomized trial, Turkey) once unrestricted GPT access was removed, and they did not notice. [3]']].map(([n,p],i)=><article key={n}><DataArt index={i}/><strong className="stat">{n}</strong><p>{p}</p>{i===2&&<small>Bars show the relative size of the gap, not raw scores.</small>}</article>)}</div><div className="evidence-notes"><p>Team observation, not yet measured: classmates often submit code they cannot explain. Interviews will measure it.</p><div><h3>What teams do today</h3><ul className="plain-list"><li>Hope the lecturer asks the right person.</li><li>Ask ChatGPT to quiz you. It can read a repository, but it keeps no record of who understands which module, does not notice code changes, and does not reliably run the project to check its answers.</li><li>Use tools like PostCommit [4] and Classmoji [5], which quiz students on their own code as lecturers’ grading tools.</li><li><b>Explain-Back belongs to the team. It supports rehearsal, not grading.</b></li></ul></div></div><details><summary>Sources</summary><ol>{sources.map(([name,url])=><li key={url}><a href={url}>{name}</a></li>)}</ol></details></div></section>
  <Story/>

@@ -95,7 +95,7 @@
 .exp-cta .actions { justify-content: center; }
 .exp-cta .mesh i,.app-wall .mesh i { animation: none; }
 .exp-cta .shine,.app-wall .shine { display: none; }
-.exp-section:not(.dark)#recheck,.exp-section#build,.exp-section#validate,.ledger-block,.exp-section#faq { content-visibility:auto; contain-intrinsic-size:auto 600px; }
+.exp-section#evidence,.exp-section#recheck,.exp-section#build,.exp-section#validate,.ledger-block,.exp-section#faq { content-visibility:auto; contain-intrinsic-size:auto 600px; }
 .stagegrid { align-items: start; }
 .stage .editor-preview { align-self: start; padding: 16px 16px 16px 0; }
 .stage .line-note { display: flex; flex-wrap: wrap; gap: 4px 12px; border-top: 1px solid #323a56; margin: 7px 0 0 13px; padding: 8px 0 0; line-height: 1.45; }
