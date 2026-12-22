@@ -4,7 +4,7 @@ A private demo-day rehearsal for a four-person student development team. Read a 
 
 ## Run locally
 
-Use Node.js 22+, npm, and Python 3. From this directory:
+Use Node.js 22.12 or newer within the Node 22 LTS line, or a newer supported LTS release. The output-key check also uses Python 3.
 
 ```sh
 npm install
